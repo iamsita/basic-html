@@ -1,0 +1,184 @@
+name: Composer Package Installation Test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  composer:
+    name: PHP ${{ matrix.php }} - ${{ matrix.operation }} - Run ${{ matrix.run }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        php:
+          [
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+            "8.4",
+            "8.5",
+            "8.6",
+            "8.3",
+          ]
+
+        operation: ["install", "update"]
+
+    env:
+      PACKAGES: "anil/apexdocs anil/comments anil/datatable anil/dump anil/exception-response anil/fast-api-crud anil/file-export anil/file-picker anil/inertia-datatable anil/uplift"
+      NPM_PACKAGES: "@anil-labs/collection-js @anil-labs/dnd @anil-labs/dnd-core @anil-labs/dnd-element @anil-labs/dnd-react @anil-labs/dnd-solid @anil-labs/dnd-svelte @anil-labs/factory @anil-labs/file-picker-core @anil-labs/file-picker-element @anil-labs/file-picker-react @anil-labs/file-picker-solid @anil-labs/file-picker-svelte @anil-labs/file-picker-vue @anil-labs/google-places-autocomplete-core @anil-labs/google-places-autocomplete-element @anil-labs/google-places-autocomplete-react @anil-labs/google-places-autocomplete-solid @anil-labs/google-places-autocomplete-svelte @anil-labs/google-places-autocomplete-vue @anil-labs/inertia-datatable @anil-labs/json-viewer-core @anil-labs/json-viewer-element @anil-labs/json-viewer-react @anil-labs/json-viewer-solid @anil-labs/json-viewer-svelte @anil-labs/json-viewer-vue @anil-labs/lightbox-gallery-core @anil-labs/lightbox-gallery-element @anil-labs/lightbox-gallery-react @anil-labs/lightbox-gallery-solid @anil-labs/lightbox-gallery-svelte @anil-labs/lightbox-gallery-vue @anil-labs/select-core @anil-labs/select-element @anil-labs/select-react @anil-labs/select-solid @anil-labs/select-svelte @anil-labs/select-vue @anil-labs/snaptime @anil-labs/validator @anil-labs/vue-routing @anilkumarthakur/match @anilkumarthakur/tiptap-extension-resize-youtube @anilkumarthakur/vue3-json-viewer @anilkumarthakur/vue3-recaptcha vue-route-handler"
+
+    steps:
+      - name: Setup PHP
+        if: ${{ !env.ACT }} # skipped locally (act); the Docker image already has PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+          coverage: none
+
+      - name: Initialize Composer project
+        run: composer init --no-interaction --name=test/composer-packages
+
+      - name: Display PHP and Composer versions
+        run: |
+          php --version
+          composer --version
+
+      - name: Install Composer packages
+        if: matrix.operation == 'install'
+        run: |
+          composer require $PACKAGES --no-interaction --prefer-dist
+
+          npm init -y
+          npm install $NPM_PACKAGES
+
+      - name: Update Composer packages
+        if: matrix.operation == 'update'
+        run: |
+          composer require $PACKAGES --no-interaction --prefer-dist
+
+          npm init -y
+          npm install $NPM_PACKAGES
+
+          composer update --with-dependencies --no-interaction
