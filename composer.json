@@ -28,7 +28,7 @@
         "mpdf/mpdf": "^8.1",
         "opcodesio/log-viewer": "^3.0",
         "php-amqplib/php-amqplib": "^3.7",
-        "picqer/php-barcode-generator": "^2.2",
+        "picqer/php-barcode-generator": "^3.4",
         "spatie/laravel-permission": "^8.0",
         "spatie/laravel-ray": "^1.43",
         "tightenco/ziggy": "^2.0",
