@@ -34,7 +34,7 @@
         "vue": "^3.5.30"
     },
     "dependencies": {
-        "@ckeditor/ckeditor5-build-classic": "^39.0.2",
+        "@ckeditor/ckeditor5-build-classic": "^44.3.0",
         "@ckeditor/ckeditor5-vue": "^9.0.1",
         "@formkit/auto-animate": "0.9.0",
         "@laravel/passkeys": "^0.2.0",
