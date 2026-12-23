@@ -41,7 +41,7 @@
         "@popperjs/core": "^2.11.8",
         "@shopify/app-bridge": "^3.7.10",
         "@shopify/app-bridge-utils": "^3.5.1",
-        "@tinymce/tinymce-vue": "^4.0.7",
+        "@tinymce/tinymce-vue": "^6.3.0",
         "@vueuse/core": "^15.1.0",
         "@zxing/browser": "^0.2.0",
         "bootstrap": "5.2.3",
