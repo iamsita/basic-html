@@ -44,7 +44,7 @@
         "@tinymce/tinymce-vue": "^4.0.7",
         "@vueuse/core": "^15.1.0",
         "@zxing/browser": "^0.2.0",
-        "bootstrap": "5.2.3",
+        "bootstrap": "5.3.9",
         "date-fns": "^4.1.0",
         "feather-icons": "^4.29.2",
         "pinia": "^3.0.4",
