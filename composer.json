@@ -16,7 +16,7 @@
         "ext-simplexml": "*",
         "bakame/laravel-domain-parser": "^1.1",
         "carlos-meneses/laravel-mpdf": "^2.1",
-        "guzzlehttp/guzzle": "^7.2",
+        "guzzlehttp/guzzle": "^8.8",
         "inertiajs/inertia-laravel": "^3.0",
         "laravel/framework": "^13.48",
         "laravel/horizon": "^5.47",
