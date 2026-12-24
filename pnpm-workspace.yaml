@@ -1,0 +1,17 @@
+allowBuilds:
+  '@parcel/watcher': true
+  core-js: true
+  esbuild: true
+  msgpackr-extract: true
+  vue-demi: true
+permissions:
+  '@reduxjs/toolkit':
+    skills: false
+  '@tanstack/react-table':
+    skills: false
+  '@tanstack/vue-table':
+    skills: false
+  prisma:
+    skills: false
+  vue-router:
+    skills: false
